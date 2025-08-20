@@ -1,0 +1,11 @@
+{% extends 'ads/base.html' %}
+{% block content %}
+<article class="card">
+  <h2>{{ ad.title }}</h2>
+  {% if ad.image %}<img class="img" style="height:280px" src="{{ ad.image.url }}" alt="{{ ad.title }}">{% endif %}
+  <p>{{ ad.description }}</p>
+  <p><strong>{{ ad.price }} сом</strong></p>
+  <p class="muted">Категория: {{ ad.category.name }} • {{ ad.created_at|date:"d.m.Y H:i" }}</p>
+  <p><a href="/">← Назад</a></p>
+</article>
+{% endblock %}

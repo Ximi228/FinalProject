@@ -1,0 +1,27 @@
+{% extends 'ads/base.html' %}
+{% block content %}
+<h2>Объявления</h2>
+<form method="get">
+  <input type="text" name="q" placeholder="Поиск по названию" value="{{ q }}">
+  <select name="category">
+    <option value="">Все категории</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}" {% if category_id|default:'' == c.id|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <input type="number" name="min" placeholder="Мин. цена" value="{{ min_price }}">
+  <input type="number" name="max" placeholder="Макс. цена" value="{{ max_price }}">
+  <button type="submit">Фильтр</button>
+</form>
+<div class="grid">
+{% for ad in ads %}
+  <a class="card" href="{% url 'ad_detail' ad.pk %}">
+    {% if ad.image %}<img class="img" src="{{ ad.image.url }}" alt="{{ ad.title }}">{% else %}<div class="img"></div>{% endif %}
+    <h3>{{ ad.title }}</h3>
+    <div class="muted">{{ ad.category.name }} • {{ ad.price }} сом</div>
+  </a>
+{% empty %}
+  <p class="muted">Пока нет объявлений. Зайдите в <a href="/admin/">админку</a> и добавьте данные.</p>
+{% endfor %}
+</div>
+{% endblock %}
